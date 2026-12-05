@@ -9,6 +9,8 @@ import {
   type BookingService,
   type LocationSlug,
 } from '@/lib/booking-catalog';
+import { useLanguage } from '@/components/LanguageProvider';
+import { categoryLabels, uiCopy } from '@/lib/i18n';
 
 interface ServiceStepProps {
   locationSlug: LocationSlug;
@@ -27,6 +29,8 @@ export function ServiceStep({
   onSelect,
   onBack,
 }: ServiceStepProps) {
+  const { lang } = useLanguage();
+  const b = uiCopy[lang].booking;
   const [activeCategory, setActiveCategory] = useState<BookingCategory | 'All'>('All');
 
   const availableServices = useMemo(
@@ -48,9 +52,9 @@ export function ServiceStep({
 
   return (
     <div>
-      <h3 className="text-lg font-semibold text-ink">Choose a Service</h3>
+      <h3 className="text-lg font-semibold text-ink">{b.chooseServiceTitle}</h3>
       <p className="mt-0.5 text-sm text-muted">
-        Showing treatments available at <strong className="text-ink">{locationName}</strong>.
+        {b.showingTreatmentsAt} <strong className="text-ink">{locationName}</strong>.
       </p>
 
       {notice && (
@@ -70,7 +74,7 @@ export function ServiceStep({
               : 'border border-line bg-white text-muted hover:border-rose/50 hover:text-ink'
           }`}
         >
-          All
+          {b.all}
         </button>
         {grouped.map((g) => (
           <button
@@ -83,7 +87,7 @@ export function ServiceStep({
                 : 'border border-line bg-white text-muted hover:border-rose/50 hover:text-ink'
             }`}
           >
-            {g.category}
+            {categoryLabels[g.category][lang]}
           </button>
         ))}
       </div>
@@ -93,7 +97,7 @@ export function ServiceStep({
         {visibleGroups.map((group) => (
           <div key={group.category}>
             <p className="text-xs font-bold uppercase tracking-wider text-muted">
-              {group.category}
+              {categoryLabels[group.category][lang]}
             </p>
             <div className="mt-1.5 border-t border-line pt-3 space-y-2.5">
               {group.services.map((service) => {
@@ -135,7 +139,7 @@ export function ServiceStep({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-muted hover:bg-blush/50 hover:text-ink"
         >
-          <span aria-hidden="true">←</span> Back
+          <span aria-hidden="true">←</span> {b.back}
         </button>
       </div>
     </div>

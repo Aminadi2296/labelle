@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { BOOKING_URL } from '@/lib/data';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 const phoenixBenefits = [
   {
@@ -103,6 +105,8 @@ const collectionItems = [
 /** Editorial showcase for the Éclat Belleve — Maison Carolina skincare line. */
 export function EclatBelleve() {
   const [slideIdx, setSlideIdx] = useState(0);
+  const { lang } = useLanguage();
+  const t = uiCopy[lang];
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -123,10 +127,10 @@ export function EclatBelleve() {
           <div className="flex flex-col justify-center p-8 md:p-12 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-xs font-semibold uppercase tracking-[0.2em] text-rose">
-                Maison Carolina · Skincare Collection
+                {t.eclatEyebrow}
               </span>
               <span className="rounded-full bg-blush px-3 py-1 text-xs font-semibold text-plum">
-                Available in clinic
+                {t.eclatBadge}
               </span>
             </div>
 
@@ -134,17 +138,17 @@ export function EclatBelleve() {
               id="eclat-heading"
               className="mt-3 font-serif text-4xl font-medium leading-tight text-plum md:text-5xl"
             >
-              Why Choose PHOENIX?
+              {t.eclatTitle}
             </h2>
             <p className="mt-1.5 text-base font-semibold text-ink">
-              ÉCLAT BELLEVE — Deep Renewal Facial Oil
+              {t.eclatSubtitle}
             </p>
             <p className="mt-3 max-w-xl leading-relaxed text-muted">
-              A luxurious blend of Rosehip and Sea Buckthorn oils designed to nourish, replenish and restore your skin&apos;s natural glow.
+              {t.eclatDescription}
             </p>
 
             <ul className="mt-6 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
-              {phoenixBenefits.map((b) => (
+              {t.eclatBenefits.map((b) => (
                 <li key={b.title} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
@@ -159,8 +163,8 @@ export function EclatBelleve() {
             </ul>
 
             <p className="mt-6 rounded-2xl bg-blush/55 px-4 py-3 text-sm text-plum">
-              Especially beneficial for dry, mature and dull-looking skin.{' '}
-              <strong className="font-semibold">Renew. Nourish. Glow.</strong>
+              {t.eclatNotePrefix}{' '}
+              <strong className="font-semibold">{t.eclatNoteStrong}</strong>
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -170,18 +174,18 @@ export function EclatBelleve() {
                 data-service="free-consultation"
                 className="hover-glow rounded-full bg-plum px-7 py-3.5 text-sm font-semibold text-white"
               >
-                Book skin consultation
+                {t.eclatBookCta}
               </a>
               <a
                 href="/contact"
                 className="rounded-full border border-line bg-cream px-6 py-3.5 text-sm font-semibold text-plum transition-colors hover:border-rose"
               >
-                Ask about Éclat Belleve
+                {t.eclatAskCta}
               </a>
             </div>
 
             <p className="mt-5 text-xs uppercase tracking-[0.18em] text-muted">
-              MAISON CAROLINA — Timeless Beauty, Naturally.
+              {t.eclatTagline}
             </p>
           </div>
 
@@ -233,10 +237,10 @@ export function EclatBelleve() {
       <div className="mt-10">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="font-serif text-2xl font-medium text-plum md:text-3xl">
-            Explore the Éclat Belleve Collection
+            {t.eclatCollectionTitle}
           </h3>
           <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-            Available at Irvine · Tustin · Henderson
+            {t.eclatCollectionSub}
           </p>
         </div>
 

@@ -14,8 +14,8 @@ import { ServiceStep } from './ServiceStep';
 import { DateTimeStep } from './DateTimeStep';
 import { DetailsStep } from './DetailsStep';
 import { ConfirmationStep } from './ConfirmationStep';
-
-const STEPS = ['Location', 'Service', 'Date & Time', 'Your Details'] as const;
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 interface BookingModalProps {
   showFloatingButton?: boolean;
@@ -38,6 +38,8 @@ function parseTriggerParams(el: Element): { location?: string; service?: string 
 
 /** Native 4-step booking modal replacing the external Pickspot iframe widget. */
 export function BookingModal({ showFloatingButton = false }: BookingModalProps) {
+  const { lang } = useLanguage();
+  const b = uiCopy[lang].booking;
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
@@ -205,7 +207,7 @@ export function BookingModal({ showFloatingButton = false }: BookingModalProps) 
                       La Belle Medspa
                     </h2>
                     <p className="mt-1 text-xs text-muted sm:text-sm">
-                      Book your appointment in just a few steps
+                      {b.subtitle}
                     </p>
                   </div>
 
@@ -214,7 +216,7 @@ export function BookingModal({ showFloatingButton = false }: BookingModalProps) 
                     aria-label="Booking progress"
                     className="mt-5 grid grid-cols-4 gap-2"
                   >
-                    {STEPS.map((label, idx) => {
+                    {b.steps.map((label, idx) => {
                       const done = idx < step;
                       const current = idx === step;
                       return (

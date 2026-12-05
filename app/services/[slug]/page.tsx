@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { BOOKING_URL, locations } from "@/lib/data";
 import { servicePages } from "@/lib/service-pages";
 import { Faq } from "@/components/Faq";
+import { T } from "@/components/LocalizedText";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -37,7 +38,9 @@ export default async function ServicePage({ params }: Props) {
     <>
       <section className="grid bg-plum text-white lg:grid-cols-2">
         <div className="flex flex-col justify-center gap-5 px-6 py-14 md:px-14 md:py-20">
-          <a href="/services" className="text-sm text-[#f0b6d3] underline">All services</a>
+          <a href="/services" className="text-sm text-[#f0b6d3] underline">
+            <T en="All services" es="Todos los servicios" />
+          </a>
           <h1 className="font-serif text-5xl font-medium leading-tight md:text-7xl">{s.name}</h1>
           <p className="max-w-md text-lg leading-relaxed text-[#ebd3e0]">{s.summary}</p>
           {s.price && (
@@ -48,8 +51,12 @@ export default async function ServicePage({ params }: Props) {
           {s.duration && <p className="text-sm text-[#ebd3e0]">Appointment time: {s.duration}</p>}
           {s.note && <p className="max-w-md rounded-2xl bg-plum-2 px-5 py-3 text-sm">{s.note}</p>}
           <div className="flex flex-wrap gap-3.5">
-            <a href={BOOKING_URL} data-pickspot-open data-service={s.slug} className="rounded-full bg-white px-7 py-4 font-semibold text-plum">Book free consultation</a>
-            <a href="/financing" className="rounded-full border-[1.5px] border-[#f0b6d3] px-7 py-4">Financing options</a>
+            <a href={BOOKING_URL} data-pickspot-open data-service={s.slug} className="rounded-full bg-white px-7 py-4 font-semibold text-plum">
+              <T en="Book free consultation" es="Reservar consulta gratis" />
+            </a>
+            <a href="/financing" className="rounded-full border-[1.5px] border-[#f0b6d3] px-7 py-4">
+              <T en="Financing options" es="Opciones de financiamiento" />
+            </a>
           </div>
         </div>
         <div className="relative min-h-[320px] lg:min-h-[480px]">
@@ -70,7 +77,9 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       <section className="px-6 py-16 md:px-12 md:py-20">
-        <h2 className="font-serif text-4xl font-medium text-plum md:text-5xl">What we offer</h2>
+        <h2 className="font-serif text-4xl font-medium text-plum md:text-5xl">
+          <T en="What we offer" es="Qué ofrecemos" />
+        </h2>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {s.treatments.map((t) => (
             <li key={t} className="rounded-2xl border border-line bg-white px-6 py-5 font-medium">{t}</li>
@@ -93,7 +102,9 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <section className="mx-6 rounded-3xl bg-blush p-8 md:mx-12 md:p-14">
-        <h2 className="font-serif text-4xl font-medium text-plum md:text-5xl">How it works</h2>
+        <h2 className="font-serif text-4xl font-medium text-plum md:text-5xl">
+          <T en="How it works" es="Cómo funciona" />
+        </h2>
         <ol className="mt-8 grid gap-5 md:grid-cols-3">
           {steps.map((st, i) => (
             <li key={st.title}>
@@ -122,13 +133,17 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <section className="px-6 pb-16 md:px-12 md:pb-20">
-        <h2 className="mb-6 font-serif text-3xl text-plum">Book at your nearest location</h2>
+        <h2 className="mb-6 font-serif text-3xl text-plum">
+          <T en="Book at your nearest location" es="Reserva en tu sede más cercana" />
+        </h2>
         <div className="flex flex-wrap gap-3">
           {locations.map((l) => (
             <a key={l.slug} href={`${BOOKING_URL}?location=${l.slug}&service=${s.slug}`} data-pickspot-open data-location={l.slug} data-service={s.slug} className="rounded-full bg-rose px-6 py-3 font-semibold text-white">{l.name}</a>
           ))}
         </div>
-        <h2 className="mb-4 mt-12 font-serif text-3xl text-plum">Other services</h2>
+        <h2 className="mb-4 mt-12 font-serif text-3xl text-plum">
+          <T en="Other services" es="Otros servicios" />
+        </h2>
         <div className="flex flex-wrap gap-3">
           {others.map((o) => (
             <a key={o.slug} href={`/services/${o.slug}`} className="rounded-full border border-line bg-white px-5 py-3">{o.name}</a>

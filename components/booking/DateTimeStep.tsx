@@ -8,6 +8,8 @@ import {
   type BookingService,
   type LocationSlug,
 } from '@/lib/booking-catalog';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 interface DateTimeStepProps {
   locationSlug: LocationSlug;
@@ -40,6 +42,8 @@ export function DateTimeStep({
   onSelect,
   onBack,
 }: DateTimeStepProps) {
+  const { lang } = useLanguage();
+  const b = uiCopy[lang].booking;
   const minDate = useMemo(() => getTodayInPacific(), []);
   const [date, setDate] = useState(
     () => initialDate || getNextOpenDate(locationSlug, service.durationMin)
@@ -60,15 +64,15 @@ export function DateTimeStep({
 
   return (
     <div>
-      <h3 className="text-lg font-semibold text-ink">Choose Date &amp; Time</h3>
+      <h3 className="text-lg font-semibold text-ink">{b.chooseDateTimeTitle}</h3>
       <p className="mt-0.5 text-sm text-muted">
-        Pick your preferred day and time (Pacific Time) for{' '}
+        {b.chooseDateTimeSub}{' '}
         <strong className="text-ink">{service.name}</strong>.
       </p>
 
       <div className="mt-5">
         <label className="block text-sm font-semibold text-ink">
-          Select Date
+          {b.selectDate}
           <input
             type="date"
             value={date}
@@ -77,14 +81,14 @@ export function DateTimeStep({
             className="mt-1.5 block w-full max-w-[220px] rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink"
           />
         </label>
-        <p className="mt-1 text-xs text-muted">Open Monday – Saturday, 9:00 AM – 6:00 PM PT</p>
+        <p className="mt-1 text-xs text-muted">{b.clinicHours}</p>
       </div>
 
       <div className="mt-6">
-        <p className="text-sm font-semibold text-ink">Available Times</p>
+        <p className="text-sm font-semibold text-ink">{b.availableTimes}</p>
         {slots.length === 0 ? (
           <p className="mt-2 rounded-xl border border-line bg-cream px-4 py-3 text-sm text-muted">
-            No available times on this date (closed on Sundays or past clinic hours). Please select another day.
+            {b.noSlots}
           </p>
         ) : (
           <div className="mt-2.5 flex flex-wrap gap-2">
@@ -115,7 +119,7 @@ export function DateTimeStep({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-muted hover:bg-blush/50 hover:text-ink"
         >
-          <span aria-hidden="true">←</span> Back
+          <span aria-hidden="true">←</span> {b.back}
         </button>
         <button
           type="button"
@@ -123,7 +127,7 @@ export function DateTimeStep({
           onClick={() => onSelect(date, time)}
           className="hover-glow inline-flex items-center gap-1.5 rounded-full bg-rose px-6 py-2.5 text-sm font-semibold text-white transition-opacity disabled:cursor-not-allowed disabled:opacity-45"
         >
-          Continue <span aria-hidden="true">→</span>
+          {b.continue} <span aria-hidden="true">→</span>
         </button>
       </div>
     </div>

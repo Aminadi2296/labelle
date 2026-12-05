@@ -1,6 +1,8 @@
 'use client';
 import Image from 'next/image';
 import { useState } from 'react';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 // Imágenes en public/services/ (formato WebP)
 const services = [
@@ -55,15 +57,17 @@ function Arrow({ className = '' }: { className?: string }) {
 
 export function Services() {
   const [active, setActive] = useState(0);
+  const { lang } = useLanguage();
+  const t = uiCopy[lang];
 
   return (
     <section id="services" className="px-6 py-16 md:px-12 md:py-20">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="font-serif text-4xl font-medium text-plum md:text-5xl">
-            Popular Services
+            {t.popularServicesTitle}
           </h2>
-          <p className="mt-2 text-muted">Find your treatment in one click.</p>
+          <p className="mt-2 text-muted">{t.popularServicesSubtitle}</p>
         </div>
 
         <a
@@ -71,7 +75,7 @@ export function Services() {
           className="group/cta flex items-center gap-3 font-semibold text-plum"
         >
           <span className="transition-colors duration-300 group-hover/cta:text-rose">
-            View all services
+            {t.viewAllServices}
           </span>
           <span className="relative grid size-12 place-items-center overflow-hidden rounded-full bg-plum text-white transition-colors duration-300 group-hover/cta:bg-rose">
             {/* La flecha sale por arriba a la derecha y otra entra desde abajo a la izquierda */}
@@ -112,7 +116,7 @@ export function Services() {
 
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <h3 className="text-balance font-serif text-2xl leading-tight md:text-2xl">
-                  {s.name}
+                  {t.popularServices[i]?.name ?? s.name}
                 </h3>
 
                 {/* Descripción: se despliega y aparece con fundido (en móvil siempre visible) */}
@@ -124,7 +128,9 @@ export function Services() {
                   }`}
                 >
                   <p className="overflow-hidden text-sm text-white/85">
-                    <span className="mt-2 block max-w-sm">{s.blurb}</span>
+                    <span className="mt-2 block max-w-sm">
+                      {t.popularServices[i]?.blurb ?? s.blurb}
+                    </span>
                   </p>
                 </div>
               </div>

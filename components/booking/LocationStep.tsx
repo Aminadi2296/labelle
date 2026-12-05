@@ -6,6 +6,8 @@ import {
   type BookingService,
   type LocationSlug,
 } from '@/lib/booking-catalog';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 interface LocationStepProps {
   selectedSlug: LocationSlug | null;
@@ -18,16 +20,19 @@ export function LocationStep({
   preselectedService,
   onSelect,
 }: LocationStepProps) {
+  const { lang } = useLanguage();
+  const b = uiCopy[lang].booking;
+
   return (
     <div>
-      <h3 className="text-lg font-semibold text-ink">Choose a Location</h3>
+      <h3 className="text-lg font-semibold text-ink">{b.chooseLocationTitle}</h3>
       <p className="mt-0.5 text-sm text-muted">
-        Select the La Belle Medspa location you&apos;d like to visit.
+        {b.chooseLocationSub}
       </p>
 
       {preselectedService && (
         <div className="mt-4 rounded-xl border border-line bg-blush/50 px-4 py-2.5 text-sm text-ink">
-          Selected treatment:{' '}
+          {b.selectedTreatment}{' '}
           <strong className="text-plum">{preselectedService.name}</strong>{' '}
           <span className="font-semibold text-rose">({preselectedService.priceLabel})</span>
         </div>
@@ -75,7 +80,7 @@ export function LocationStep({
                 <span className="block text-xs text-muted">{loc.phone}</span>
                 {!compatible && (
                   <span className="mt-1.5 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-medium text-amber-900">
-                    Other treatments available (selected laser is CA only)
+                    {b.caOnlyBadge}
                   </span>
                 )}
               </span>

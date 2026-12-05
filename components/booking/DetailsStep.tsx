@@ -8,6 +8,8 @@ import {
   formatSlotDisplay,
   type BookingService,
 } from '@/lib/booking-catalog';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 interface DetailsStepProps {
   location: Location;
@@ -29,6 +31,8 @@ export function DetailsStep({
   onBack,
   onConfirmed,
 }: DetailsStepProps) {
+  const { lang } = useLanguage();
+  const b = uiCopy[lang].booking;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -81,26 +85,26 @@ export function DetailsStep({
 
   return (
     <div>
-      <h3 className="text-lg font-semibold text-ink">Your Details</h3>
+      <h3 className="text-lg font-semibold text-ink">{b.detailsTitle}</h3>
       <p className="mt-0.5 text-sm text-muted">
-        Almost done — enter your contact info to confirm your appointment.
+        {b.detailsSub}
       </p>
 
       {/* Booking Summary */}
       <div className="mt-4 rounded-2xl border border-line bg-blush/45 p-4 text-xs">
-        <p className="mb-2 text-sm font-semibold text-plum">Booking Summary</p>
+        <p className="mb-2 text-sm font-semibold text-plum">{b.summaryTitle}</p>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
-          <dt className="text-muted">Service:</dt>
+          <dt className="text-muted">{b.service}:</dt>
           <dd className="font-semibold text-ink">{service.name}</dd>
-          <dt className="text-muted">Price:</dt>
+          <dt className="text-muted">{b.price}:</dt>
           <dd className="font-semibold text-rose">{service.priceLabel}</dd>
-          <dt className="text-muted">Duration:</dt>
+          <dt className="text-muted">{b.duration}:</dt>
           <dd className="font-semibold text-ink">{formatDuration(service.durationMin)}</dd>
-          <dt className="text-muted">Date:</dt>
+          <dt className="text-muted">{b.date}:</dt>
           <dd className="font-semibold text-ink">{formatBookingDate(date)}</dd>
-          <dt className="text-muted">Time:</dt>
+          <dt className="text-muted">{b.time}:</dt>
           <dd className="font-semibold text-ink">{formatSlotDisplay(time)} PT</dd>
-          <dt className="text-muted">Location:</dt>
+          <dt className="text-muted">{b.location}:</dt>
           <dd className="font-semibold text-ink">{location.name}</dd>
         </dl>
       </div>
@@ -113,7 +117,7 @@ export function DetailsStep({
 
       <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
         <label className="block text-sm font-medium text-ink">
-          Full Name *
+          {b.fullName}
           <input
             type="text"
             required
@@ -127,7 +131,7 @@ export function DetailsStep({
 
         <div className="grid gap-3.5 sm:grid-cols-2">
           <label className="block text-sm font-medium text-ink">
-            Email Address *
+            {b.email}
             <input
               type="email"
               required
@@ -140,7 +144,7 @@ export function DetailsStep({
           </label>
 
           <label className="block text-sm font-medium text-ink">
-            Phone Number *
+            {b.phone}
             <input
               type="tel"
               required
@@ -154,13 +158,13 @@ export function DetailsStep({
         </div>
 
         <label className="block text-sm font-medium text-ink">
-          Notes (optional)
+          {b.notes}
           <textarea
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             className={inputClass}
-            placeholder="Any questions or preferences for our team?"
+            placeholder={b.notesPlaceholder}
           />
         </label>
 
@@ -184,9 +188,7 @@ export function DetailsStep({
             onChange={(e) => setConsent(e.target.checked)}
             className="mt-0.5 size-4 accent-plum"
           />
-          <span>
-            I agree to be contacted by La Belle Medspa regarding my appointment. Please do not include sensitive medical details.
-          </span>
+          <span>{b.consent}</span>
         </label>
 
         <div className="flex items-center gap-3 pt-2">
@@ -195,14 +197,14 @@ export function DetailsStep({
             onClick={onBack}
             className="inline-flex items-center gap-1.5 rounded-full px-4 py-3 text-sm font-medium text-muted hover:bg-blush/50 hover:text-ink"
           >
-            <span aria-hidden="true">←</span> Back
+            <span aria-hidden="true">←</span> {b.back}
           </button>
           <button
             type="submit"
             disabled={submitting}
             className="hover-glow flex-1 rounded-full bg-rose px-6 py-3 text-sm font-semibold text-white transition-opacity disabled:opacity-60"
           >
-            {submitting ? 'Confirming…' : 'Confirm Booking'}
+            {submitting ? b.confirming : b.confirmBooking}
           </button>
         </div>
       </form>

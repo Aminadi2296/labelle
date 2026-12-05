@@ -1,14 +1,21 @@
+'use client';
+
 import Image from 'next/image';
 import { BOOKING_URL, locations } from '@/lib/data';
+import { useLanguage } from '@/components/LanguageProvider';
+import { uiCopy } from '@/lib/i18n';
 
 const chip =
   'rounded-full bg-white/20 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md';
 
 export function Locations() {
+  const { lang } = useLanguage();
+  const t = uiCopy[lang];
+
   return (
     <section id="locations" className="px-6 py-16 md:px-12 md:py-20">
       <h2 className="mb-8 font-serif text-4xl font-medium text-plum md:text-5xl">
-        Book at your nearest location
+        {t.locationsTitle}
       </h2>
       <div className="grid gap-6 md:grid-cols-3">
         {locations.map((l) => (
@@ -35,8 +42,8 @@ export function Locations() {
 
             <div className="pointer-events-none absolute inset-x-5 top-5 flex items-start justify-between">
               <div className="flex flex-wrap gap-2">
-                <span className={chip}>Free consultation</span>
-                <span className={chip}>Hablamos español</span>
+                <span className={chip}>{t.freeConsultationBadge}</span>
+                <span className={chip}>{t.hablamosBadge}</span>
               </div>
               <span className={chip}>★ 4.9</span>
             </div>
@@ -57,7 +64,7 @@ export function Locations() {
                   data-location={l.slug}
                   className="pointer-events-auto relative flex items-center gap-2 rounded-full bg-white py-2 pl-5 pr-2 text-sm font-semibold text-ink"
                 >
-                  Book now
+                  {t.bookNow}
                   <span
                     className="grid size-8 place-items-center rounded-full bg-ink text-white"
                     aria-hidden="true"

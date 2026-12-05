@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BookingModal } from "@/components/booking/BookingModal";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { SITE_URL } from "@/lib/data";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], variable: "--font-instrument-serif" });
@@ -20,10 +21,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>
-        <Header />
-        <main>{children}</main>
-        <Footer />
-        <BookingModal />
+        <LanguageProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+          <BookingModal />
+        </LanguageProvider>
       </body>
     </html>
   );

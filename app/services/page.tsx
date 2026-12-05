@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BOOKING_URL, menuPromos, serviceCategories, serviceMenu } from "@/lib/data";
 import { servicePages } from "@/lib/service-pages";
+import { T } from "@/components/LocalizedText";
 
 export const metadata: Metadata = {
   title: "Medspa Services | La Belle Medspa",
@@ -10,11 +11,20 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="px-6 py-14 md:px-12 md:py-20">
-      <h1 className="font-serif text-5xl font-medium text-plum md:text-6xl">Medspa services</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">From injectables to plastic surgery, every treatment starts with a free consultation.</p>
+      <h1 className="font-serif text-5xl font-medium text-plum md:text-6xl">
+        <T en="Medspa services" es="Servicios Medspa" />
+      </h1>
+      <p className="mt-3 max-w-2xl text-lg text-muted">
+        <T
+          en="From injectables to plastic surgery, every treatment starts with a free consultation."
+          es="Desde inyectables hasta cirugía plástica, cada tratamiento comienza con una consulta gratis."
+        />
+      </p>
 
       <section aria-labelledby="popular" className="mt-12">
-        <h2 id="popular" className="font-serif text-3xl text-plum">Most popular services</h2>
+        <h2 id="popular" className="font-serif text-3xl text-plum">
+          <T en="Most popular services" es="Servicios más populares" />
+        </h2>
         <ul className="mt-6 grid gap-x-12 md:grid-cols-2">
           {servicePages.map((sp) => (
             <li key={sp.slug}>
@@ -28,7 +38,9 @@ export default function ServicesPage() {
       </section>
 
       <section aria-labelledby="menu" className="mt-12 rounded-3xl bg-blush p-8 md:p-12">
-        <h2 id="menu" className="font-serif text-3xl text-plum">Service menu</h2>
+        <h2 id="menu" className="font-serif text-3xl text-plum">
+          <T en="Service menu" es="Menú de precios" />
+        </h2>
         <dl className="mt-6 grid gap-x-12 gap-y-3 md:grid-cols-2">
           {serviceMenu.map((s) => (
             <div key={s.name} className="flex items-baseline justify-between gap-4 border-b border-white/70 py-2">
@@ -52,7 +64,9 @@ export default function ServicesPage() {
             <ul className="mt-4 grid gap-x-6 gap-y-1 text-[15px] sm:grid-cols-2">
               {c.items.map((i) => <li key={i}>{i}</li>)}
             </ul>
-            <a href={BOOKING_URL} data-pickspot-open className="mt-6 inline-block rounded-full bg-rose px-6 py-3 font-semibold text-white">Book free consultation</a>
+            <a href={BOOKING_URL} data-pickspot-open className="mt-6 inline-block rounded-full bg-rose px-6 py-3 font-semibold text-white">
+              <T en="Book free consultation" es="Reservar consulta gratis" />
+            </a>
           </section>
         ))}
       </div>
