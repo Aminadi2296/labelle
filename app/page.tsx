@@ -3,6 +3,7 @@ import { TrustBar } from "@/components/TrustBar";
 import { Services } from "@/components/Services";
 import { Special } from "@/components/Special";
 import { MensCare } from "@/components/MensCare";
+import { EclatBelleve } from "@/components/EclatBelleve";
 import { Locations } from "@/components/Locations";
 import { Faq } from "@/components/Faq";
 
@@ -14,6 +15,7 @@ export default function Home() {
       <Services />
       <Special />
       <MensCare />
+      <EclatBelleve />
       <Locations />
       <Faq />
     </>

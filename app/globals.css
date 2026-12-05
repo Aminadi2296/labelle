@@ -50,3 +50,27 @@ html { scroll-behavior: smooth; }
     scrollbar-color: #d8bfc9 transparent;
   }
 }
+
+.eclat-fade-mask {
+  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+}
+
+@keyframes eclat-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.eclat-marquee-track {
+  animation: eclat-marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eclat-marquee-track {
+    animation: none;
+  }
+}
