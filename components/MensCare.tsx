@@ -52,6 +52,7 @@ export function MensCare() {
             <a
               href={BOOKING_URL}
               data-pickspot-open
+              data-service="mens-care-consult"
               className="hover-glow rounded-full bg-white px-7 py-4 font-semibold text-plum"
             >
               Book free consultation

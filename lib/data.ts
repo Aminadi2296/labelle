@@ -1,4 +1,6 @@
-export const BOOKING_URL = '#book'; // se conectará a la API de reservas
+import { bookingServices } from './booking-catalog';
+
+export const BOOKING_URL = '#book'; // abre el modal nativo de reservas
 export const SITE_URL = 'https://labelleoc.com';
 
 export const nav = [
@@ -84,28 +86,9 @@ export const services = [
   },
 ];
 
-export const serviceMenu = [
-  { name: 'Botox®', price: '$10/unit' },
-  { name: 'Botox® Special (40 units)', price: '$299' },
-  { name: 'Botox® (50 units)', price: '$350' },
-  { name: 'Botox® (60 units)', price: '$399' },
-  { name: 'Dysport®', price: '$5/unit' },
-  { name: 'Dermal Filler (1 cc)', price: '$499' },
-  { name: 'Dermal Filler (0.5 cc)', price: '$299' },
-  { name: 'Sculptra® 1 vial (8 cc)', price: '$699' },
-  { name: 'Sculptra® 2 vials (16 cc)', price: '$999' },
-  { name: 'Fractional RF Microneedling', price: '$299' },
-  { name: 'Fractional RF Microneedling + Exosomes', price: '$399' },
-  { name: 'Fractional RF Microneedling + Vamp Booster', price: '$499' },
-  { name: 'Fractional RF Microneedling + PRP Plasma', price: '$499' },
-  { name: 'Geneo® facial', price: '$199' },
-  { name: 'Thermage', price: '$299' },
-  { name: 'Carbon laser (CA only)', price: '$199' },
-  { name: 'IPL laser (CA only)', price: '$199' },
-  { name: 'CO2 laser (CA only)', price: '$299' },
-  { name: 'Endolaser (CA only)', price: '$2,999' },
-  { name: 'Laser hair removal', price: 'From $199' },
-];
+export const serviceMenu = bookingServices
+  .filter((s) => s.showInMenu)
+  .map((s) => ({ name: s.menuName ?? s.name, price: s.priceLabel }));
 
 export const menuPromos = [
   'Get a free facial when you spend $399.',
@@ -258,6 +241,7 @@ export const faqs = [
 export const memberships = [
   {
     name: 'VIP Beauty Membership',
+    bookingServiceId: 'vip-beauty-membership',
     badge: '6-Month Package',
     price: '$2,500',
     regularValue: null as string | null,
@@ -275,6 +259,7 @@ export const memberships = [
   },
   {
     name: 'Sculptra® Membership — Collagen Club',
+    bookingServiceId: 'collagen-club-membership',
     badge: '12-Month Membership',
     price: '$1,999',
     regularValue: '$3,500',

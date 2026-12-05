@@ -5,6 +5,7 @@ export type ServicePage = {
   summary: string;
   price?: string;
   image: string; // public/services/<slug>.webp
+  video?: string; // public/services/<slug>.mp4
   category: string; // ancla en /services
   treatments: string[];
   duration?: string;
@@ -72,7 +73,7 @@ export const servicePages: ServicePage[] = [
     name: "Sculptra®",
     summary: "A premium injectable to restore volume and refine your features, customized to your face.",
     price: "1 vial (8 cc) $699 · 2 vials (16 cc) $999",
-    image: "/services/sculptra.webp",
+    image: "/services/sculptra.jpg",
     category: "injectables",
     note: "Get a FREE Fractional RF Microneedling session when you spend 2 vials of Sculptra®.",
     treatments: ["Sculptra®"],
@@ -83,6 +84,7 @@ export const servicePages: ServicePage[] = [
     summary: "Precise laser technology for skin rejuvenation and hyperpigmentation, always after a consultation.",
     price: "$199",
     image: "/services/ipl-laser.webp",
+    video: "/services/ipl-laser.mp4",
     category: "laser",
     note: "Laser treatments (Carbon, IPL, CO2, Endolaser) are available at California locations only.",
     treatments: ["IPL photofacial", "IPL laser treatments", "Skin rejuvenation", "Hyperpigmentation"],
@@ -93,6 +95,7 @@ export const servicePages: ServicePage[] = [
     name: "Laserlift",
     summary: "A minimally invasive body treatment, planned after a detailed consultation to fit your goals.",
     image: "/services/laserlift.webp",
+    video: "/services/laserlift.mp4",
     category: "body",
     treatments: ["Endolift"],
   },
@@ -126,6 +129,7 @@ export const servicePages: ServicePage[] = [
     name: "Glacé Treatment",
     summary: "A facial treatment that starts with a skin analysis, so it fits your skin type and concerns.",
     image: "/services/glace-treatment.webp",
+    video: "/services/glace-treatment.mp4",
     category: "facials",
     treatments: ["Glacé treatment"],
   },

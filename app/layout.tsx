@@ -3,7 +3,7 @@ import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { PickspotWidget } from "@/components/PickspotWidget";
+import { BookingModal } from "@/components/booking/BookingModal";
 import { SITE_URL } from "@/lib/data";
 
 const serif = Instrument_Serif({ subsets: ["latin"], weight: ["400"], variable: "--font-instrument-serif" });
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
-        <PickspotWidget />
+        <BookingModal />
       </body>
     </html>
   );

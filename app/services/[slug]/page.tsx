@@ -40,16 +40,32 @@ export default async function ServicePage({ params }: Props) {
           <a href="/services" className="text-sm text-[#f0b6d3] underline">All services</a>
           <h1 className="font-serif text-5xl font-medium leading-tight md:text-7xl">{s.name}</h1>
           <p className="max-w-md text-lg leading-relaxed text-[#ebd3e0]">{s.summary}</p>
-          {s.price && <p className="font-serif text-3xl text-[#f0b6d3]">{s.price}</p>}
+          {s.price && (
+            <p className={`font-serif font-medium leading-tight text-[#f0b6d3] ${s.price.length > 18 ? "text-4xl md:text-5xl" : "text-5xl md:text-6xl"}`}>
+              {s.price}
+            </p>
+          )}
           {s.duration && <p className="text-sm text-[#ebd3e0]">Appointment time: {s.duration}</p>}
           {s.note && <p className="max-w-md rounded-2xl bg-plum-2 px-5 py-3 text-sm">{s.note}</p>}
           <div className="flex flex-wrap gap-3.5">
-            <a href={BOOKING_URL} data-pickspot-open className="rounded-full bg-white px-7 py-4 font-semibold text-plum">Book free consultation</a>
+            <a href={BOOKING_URL} data-pickspot-open data-service={s.slug} className="rounded-full bg-white px-7 py-4 font-semibold text-plum">Book free consultation</a>
             <a href="/financing" className="rounded-full border-[1.5px] border-[#f0b6d3] px-7 py-4">Financing options</a>
           </div>
         </div>
         <div className="relative min-h-[320px] lg:min-h-[480px]">
-          <Image src={s.image} alt={s.name} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          {s.video ? (
+            <video
+              src={s.video}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <Image src={s.image} alt={s.name} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          )}
         </div>
       </section>
 
@@ -109,7 +125,7 @@ export default async function ServicePage({ params }: Props) {
         <h2 className="mb-6 font-serif text-3xl text-plum">Book at your nearest location</h2>
         <div className="flex flex-wrap gap-3">
           {locations.map((l) => (
-            <a key={l.slug} href={`${BOOKING_URL}?location=${l.slug}&service=${s.slug}`} data-pickspot-open className="rounded-full bg-rose px-6 py-3 font-semibold text-white">{l.name}</a>
+            <a key={l.slug} href={`${BOOKING_URL}?location=${l.slug}&service=${s.slug}`} data-pickspot-open data-location={l.slug} data-service={s.slug} className="rounded-full bg-rose px-6 py-3 font-semibold text-white">{l.name}</a>
           ))}
         </div>
         <h2 className="mb-4 mt-12 font-serif text-3xl text-plum">Other services</h2>

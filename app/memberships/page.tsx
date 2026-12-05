@@ -47,6 +47,7 @@ export default function MembershipsPage() {
                 <a
                   href={BOOKING_URL}
                   data-pickspot-open
+                  data-service={m.bookingServiceId}
                   className="hover-glow inline-block rounded-full bg-rose px-7 py-4 font-semibold text-white"
                 >
                   Ask about membership
