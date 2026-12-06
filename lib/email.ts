@@ -186,7 +186,7 @@ export async function sendBookingClientConfirmation(
 
   const bodyHtml = `
     <p style="margin: 0 0 12px 0;">Hi ${escapeHtml(details.guestName)},</p>
-    <p style="margin: 0 0 20px 0;">Thank you for booking with <strong>La Belle Medspa</strong>. We have received your appointment request with the following details:</p>
+    <p style="margin: 0 0 20px 0;">Thank you for choosing <strong>La Belle Medspa</strong>. We have received your appointment request and our team will contact you within the next <strong>24 hours</strong> to confirm your appointment:</p>
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse: collapse;">
       ${renderRow('Reference', escapeHtml(details.bookingRef))}
       ${renderRow('Service', escapeHtml(details.serviceName))}
@@ -204,7 +204,7 @@ export async function sendBookingClientConfirmation(
   const text = [
     `Hi ${details.guestName},`,
     '',
-    'Thank you for booking with La Belle Medspa. Here are your appointment details:',
+    'Thank you for choosing La Belle Medspa. We have received your appointment request and our team will contact you within the next 24 hours to confirm your appointment:',
     `Reference: ${details.bookingRef}`,
     `Service: ${details.serviceName} (${details.priceLabel}, ${details.durationLabel})`,
     `Date: ${details.formattedDate}`,
@@ -218,8 +218,12 @@ export async function sendBookingClientConfirmation(
   return sendResendEmail({
     to: details.guestEmail,
     replyTo: businessReplyTo,
-    subject: `Appointment Confirmed: ${details.serviceName} at La Belle Medspa`,
-    html: wrapBrandTemplate('Appointment Confirmed', 'Booking Confirmed ✓', bodyHtml),
+    subject: `Appointment Request Received: ${details.serviceName} at La Belle Medspa`,
+    html: wrapBrandTemplate(
+      'Appointment Request Received',
+      'Appointment Request Received',
+      bodyHtml
+    ),
     text,
   });
 }
