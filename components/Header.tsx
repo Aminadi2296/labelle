@@ -11,13 +11,14 @@ export function Header() {
 
   return (
     <header>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 bg-plum px-6 py-2.5 text-[13px] text-blush md:px-12">
-        <span>{t.topBarStats}</span>
+      <div className="flex items-center justify-between gap-x-4 gap-y-1.5 bg-plum px-4 py-2 text-[13px] text-blush sm:px-6 md:px-12">
+        <span className="md:hidden">{t.topBarMobileStat}</span>
+        <span className="hidden md:inline">{t.topBarStats}</span>
 
         <button
           type="button"
           onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#f0b6d3]"
+          className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-white transition-colors hover:text-[#f0b6d3]"
           title={lang === 'en' ? 'Cambiar idioma a Español' : 'Switch language to English'}
         >
           <svg
@@ -49,13 +50,14 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
           <a
             href={BOOKING_URL}
             data-pickspot-open
-            className="hover-glow rounded-full bg-rose px-5 py-3 text-[15px] font-semibold text-white hover:bg-plum-2 md:px-6"
+            className="hover-glow rounded-full bg-rose px-4 py-2.5 text-sm font-semibold text-white hover:bg-plum-2 sm:px-5 sm:py-3 sm:text-[15px] md:px-6"
           >
-            {t.bookFreeConsultation}
+            <span className="sm:hidden">{t.bookShort}</span>
+            <span className="hidden sm:inline">{t.bookFreeConsultation}</span>
           </a>
           <details className="relative lg:hidden">
             <summary className="cursor-pointer list-none rounded-full border border-line px-4 py-3 text-sm font-medium">

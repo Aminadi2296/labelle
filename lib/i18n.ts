@@ -31,6 +31,8 @@ export const categoryLabels: Record<BookingCategory, Record<Lang, string>> = {
 export const uiCopy = {
   en: {
     topBarStats: '★ 4.9 Google · 145+ reviews  |  24 years in business',
+    topBarMobileStat: '24 years in business',
+    bookShort: 'Book',
     bookFreeConsultation: 'Book free consultation',
     menu: 'Menu',
     heroEyebrow: 'Limited-time offer · Includes free lips',
@@ -263,7 +265,9 @@ export const uiCopy = {
     },
   },
   es: {
-    topBarStats: '★ 4.9 Google · 145+ reseñas  |  24 años de experiencia',
+    topBarStats: '★ 4.9 Google · 145+ reviews  |  24 años de experiencia',
+    topBarMobileStat: '24 años de experiencia',
+    bookShort: 'Reservar',
     bookFreeConsultation: 'Reservar consulta gratis',
     menu: 'Menú',
     heroEyebrow: 'Oferta por tiempo limitado · Incluye labios gratis',
