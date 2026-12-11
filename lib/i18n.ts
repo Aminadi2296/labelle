@@ -6,6 +6,7 @@ export const navLabels: Record<string, Record<Lang, string>> = {
   '/memberships': { en: 'Memberships', es: 'Membresías' },
   '/#specials': { en: 'Specials', es: 'Promociones' },
   '/financing': { en: 'Financing', es: 'Financiamiento' },
+  '/#about': { en: 'About Us', es: 'Nosotros' },
   '/#locations': { en: 'Locations', es: 'Sedes' },
   '/contact': { en: 'Contact', es: 'Contacto' },
 };

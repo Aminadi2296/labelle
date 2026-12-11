@@ -8,6 +8,7 @@ export const nav = [
   { label: 'Memberships', href: '/memberships' },
   { label: 'Specials', href: '/#specials' },
   { label: 'Financing', href: '/financing' },
+  { label: 'About', href: '/#about' },
   { label: 'Locations', href: '/#locations' },
   { label: 'Contact', href: '/contact' },
 ];

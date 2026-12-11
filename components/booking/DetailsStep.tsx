@@ -10,6 +10,7 @@ import {
 } from '@/lib/booking-catalog';
 import { useLanguage } from '@/components/LanguageProvider';
 import { uiCopy } from '@/lib/i18n';
+import { SmsDisclosure } from '@/components/SmsDisclosure';
 
 interface DetailsStepProps {
   location: Location;
@@ -156,6 +157,8 @@ export function DetailsStep({
             />
           </label>
         </div>
+
+        <SmsDisclosure />
 
         <label className="block text-sm font-medium text-ink">
           {b.notes}

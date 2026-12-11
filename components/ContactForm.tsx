@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { locations } from '@/lib/data';
 import { useLanguage } from '@/components/LanguageProvider';
 import { uiCopy } from '@/lib/i18n';
+import { SmsDisclosure } from '@/components/SmsDisclosure';
 
 const field = 'mt-1.5 w-full rounded-xl border border-line bg-white px-4 py-3 text-base';
 
@@ -52,6 +53,7 @@ export function ContactForm() {
           <input name="phone" type="tel" autoComplete="tel" className={field} />
         </label>
       </div>
+      <SmsDisclosure />
       <label>
         {c.location}
         <select name="location" required className={field} defaultValue="">
