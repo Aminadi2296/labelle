@@ -266,7 +266,7 @@ export const uiCopy = {
     },
   },
   es: {
-    topBarStats: '★ 4.9 Google · 145+ reviews  |  24 años de experiencia',
+    topBarStats: '★ 4.9 Google · 145+ reseñas  |  24 años de experiencia',
     topBarMobileStat: '24 años de experiencia',
     bookShort: 'Reservar',
     bookFreeConsultation: 'Reservar consulta gratis',

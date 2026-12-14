@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import { BOOKING_URL, nav } from '@/lib/data';
 import { useLanguage } from '@/components/LanguageProvider';
 import { navLabels, uiCopy } from '@/lib/i18n';
@@ -8,9 +9,32 @@ import { navLabels, uiCopy } from '@/lib/i18n';
 export function Header() {
   const { lang, setLang } = useLanguage();
   const t = uiCopy[lang];
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleClickOutside(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    }
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    }
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
 
   return (
-    <header>
+    <header className="relative z-30 bg-cream">
       <div className="flex items-center justify-between gap-x-4 gap-y-1.5 bg-plum px-4 py-2 text-[13px] text-blush sm:px-6 md:px-12">
         <span className="md:hidden">{t.topBarMobileStat}</span>
         <span className="hidden md:inline">{t.topBarStats}</span>
@@ -59,21 +83,51 @@ export function Header() {
             <span className="sm:hidden">{t.bookShort}</span>
             <span className="hidden sm:inline">{t.bookFreeConsultation}</span>
           </a>
-          <details className="relative lg:hidden">
-            <summary className="cursor-pointer list-none rounded-full border border-line px-4 py-3 text-sm font-medium">
-              {t.menu}
-            </summary>
-            <nav
-              aria-label="Mobile"
-              className="absolute right-0 z-10 mt-2 flex w-48 flex-col gap-1 rounded-2xl border border-line bg-white p-3 shadow-lg"
+          <div ref={menuRef} className="relative lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-rose"
             >
-              {nav.map((n) => (
-                <a key={n.label} href={n.href} className="rounded-lg px-3 py-2 hover:bg-blush">
-                  {navLabels[n.href]?.[lang] ?? n.label}
-                </a>
-              ))}
-            </nav>
-          </details>
+              <span>{t.menu}</span>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
+
+            {menuOpen && (
+              <nav
+                id="mobile-nav"
+                aria-label="Mobile"
+                className="absolute right-0 z-40 mt-2 flex w-56 flex-col gap-1 rounded-2xl border border-line bg-white p-3 shadow-xl"
+              >
+                {nav.map((n) => (
+                  <a
+                    key={n.label}
+                    href={n.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-blush hover:text-plum"
+                  >
+                    {navLabels[n.href]?.[lang] ?? n.label}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </div>
         </div>
       </div>
     </header>

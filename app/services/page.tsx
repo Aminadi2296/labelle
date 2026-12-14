@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BOOKING_URL, menuPromos, serviceCategories, serviceMenu } from "@/lib/data";
+import { BOOKING_URL, serviceCategories, serviceMenu } from "@/lib/data";
 import { servicePages } from "@/lib/service-pages";
 import { T } from "@/components/LocalizedText";
 
@@ -50,9 +50,9 @@ export default function ServicesPage() {
           ))}
         </dl>
         <ul className="mt-6 space-y-1 text-sm text-plum">
-          {menuPromos.map((promo) => (
-            <li key={promo}>• {promo}</li>
-          ))}
+          <li>• <T en="Get a free facial when you spend $399." es="Recibe un facial gratis al gastar $399." /></li>
+          <li>• <T en="Get Fractional RF Microneedling FREE when you purchase 2 vials of Sculptra® ($999)." es="Recibe Fractional RF Microneedling GRATIS al comprar 2 viales de Sculptra® ($999)." /></li>
+          <li>• <T en="Laser treatments (Carbon, IPL, CO2, Endolaser) available at California locations only." es="Tratamientos láser (Carbon, IPL, CO2, Endolaser) disponibles solo en sedes de California." /></li>
         </ul>
       </section>
 

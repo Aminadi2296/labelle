@@ -15,8 +15,16 @@ export function Faq() {
       <div className="max-w-3xl divide-y divide-line border-y border-line">
         {t.faqs.map((f) => (
           <details key={f.q} className="group py-4">
-            <summary className="cursor-pointer list-none text-lg font-medium">{f.q}</summary>
-            <p className="mt-2 leading-relaxed text-muted">{f.a}</p>
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
+              <span>{f.q}</span>
+              <span
+                aria-hidden="true"
+                className="shrink-0 text-2xl leading-none text-rose transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <p className="mt-2.5 leading-relaxed text-muted">{f.a}</p>
           </details>
         ))}
       </div>

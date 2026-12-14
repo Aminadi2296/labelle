@@ -56,15 +56,8 @@ export function TrustBar() {
     return () => window.cancelAnimationFrame(rafId);
   }, [visible]);
 
-  const ratingValue = `${(4.9 * progress).toFixed(1)} ★`;
+  const ratingValue = (4.9 * progress).toFixed(1);
   const yearsValue = `${Math.round(24 * progress)} ${lang === 'es' ? 'años' : 'yrs'}`;
-
-  const animatedValues = [
-    ratingValue,
-    yearsValue,
-    t.trust[2].value,
-    t.trust[3].value,
-  ];
 
   return (
     <section
@@ -79,8 +72,23 @@ export function TrustBar() {
             visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
           }`}
         >
-          <div className="font-serif text-4xl tabular-nums text-rose">
-            {animatedValues[idx]}
+          <div className="inline-flex items-center justify-center gap-1.5 font-serif text-4xl tabular-nums text-rose">
+            {idx === 0 ? (
+              <>
+                <span>{ratingValue}</span>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="size-7 fill-current"
+                >
+                  <path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3 6.1 20.5l1.2-6.5-4.8-4.6 6.6-.9L12 2.5z" />
+                </svg>
+              </>
+            ) : idx === 1 ? (
+              yearsValue
+            ) : (
+              item.value
+            )}
           </div>
           <div className="text-sm">{item.label}</div>
         </div>
