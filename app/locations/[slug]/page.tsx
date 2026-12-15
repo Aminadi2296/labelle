@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BOOKING_URL, SITE_URL, locations } from "@/lib/data";
 import { Faq } from "@/components/Faq";
+import { LocationDirector } from "@/components/LocationDirector";
 import { T } from "@/components/LocalizedText";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -65,6 +66,7 @@ export default async function LocationPage({ params }: Props) {
           className="h-80 w-full rounded-2xl border border-line lg:h-full"
         />
       </div>
+      <LocationDirector locationSlug={l.slug} />
       <Faq />
     </>
   );

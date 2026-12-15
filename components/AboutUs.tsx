@@ -1,7 +1,9 @@
 'use client';
 
-import { BOOKING_URL } from '@/lib/data';
+import Image from 'next/image';
+import { BOOKING_URL, locations } from '@/lib/data';
 import { useLanguage } from '@/components/LanguageProvider';
+import { medicalDirectors, philosophyCopy } from '@/lib/medical-directors';
 
 const copy = {
   en: {
@@ -25,6 +27,8 @@ const copy = {
     ],
     cta: 'Book free consultation',
     contact: 'Contact our team',
+    directorsEyebrow: 'Clinical Leadership',
+    directorsTitle: 'Meet Our Medical Directors',
   },
   es: {
     eyebrow: 'Acerca de Nosotros',
@@ -47,6 +51,8 @@ const copy = {
     ],
     cta: 'Reservar consulta gratis',
     contact: 'Contáctanos',
+    directorsEyebrow: 'Liderazgo Clínico',
+    directorsTitle: 'Conoce a Nuestros Directores Médicos',
   },
 } as const;
 
@@ -54,6 +60,7 @@ const copy = {
 export function AboutUs() {
   const { lang } = useLanguage();
   const t = copy[lang];
+  const philosophy = philosophyCopy[lang];
 
   return (
     <section
@@ -104,6 +111,79 @@ export function AboutUs() {
             ))}
           </div>
         </div>
+      </div>
+
+      {/* Meet Our Medical Directors */}
+      <div className="mt-12">
+        <p className="text-sm font-medium text-rose">{t.directorsEyebrow}</p>
+        <h3 className="mt-1.5 font-serif text-3xl font-medium text-plum md:text-4xl">
+          {t.directorsTitle}
+        </h3>
+
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {medicalDirectors.map((director) => (
+            <article
+              key={director.id}
+              className="flex flex-col overflow-hidden rounded-3xl border border-line bg-white sm:flex-row"
+            >
+              <div className="relative aspect-[4/5] w-full shrink-0 bg-blush/40 sm:aspect-auto sm:w-52">
+                <Image
+                  src={director.image}
+                  alt={director.name}
+                  fill
+                  sizes="(min-width: 640px) 208px, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+
+              <div className="flex flex-col justify-between p-6 md:p-7">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-rose">
+                    {director.role[lang]}
+                  </p>
+                  <h4 className="mt-1 font-serif text-2xl font-medium text-plum md:text-3xl">
+                    {director.name}
+                  </h4>
+                  <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-muted">
+                    {director.paragraphs[lang].map((p) => (
+                      <p key={p}>{p}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {director.locations.map((slug) => {
+                    const loc = locations.find((l) => l.slug === slug);
+                    if (!loc) return null;
+                    return (
+                      <a
+                        key={slug}
+                        href={`/locations/${slug}`}
+                        className="rounded-full border border-line bg-cream px-3.5 py-1.5 text-xs font-semibold text-plum transition-colors hover:border-rose hover:text-rose"
+                      >
+                        {loc.name}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Our Philosophy */}
+      <div className="mt-10 rounded-3xl bg-plum p-8 text-white md:p-12">
+        <h3 className="font-serif text-3xl font-medium md:text-4xl">
+          {philosophy.title}
+        </h3>
+        <div className="mt-4 max-w-3xl space-y-3 leading-relaxed text-[#ebd3e0]">
+          <p>{philosophy.p1}</p>
+          <p>{philosophy.p2}</p>
+        </div>
+        <p className="mt-6 font-serif text-2xl text-[#f0b6d3] md:text-3xl">
+          {philosophy.tagline}
+        </p>
       </div>
     </section>
   );
