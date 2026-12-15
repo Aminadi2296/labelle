@@ -84,6 +84,15 @@ export const bookingServices: BookingService[] = [
     priceLabel: 'Free',
   },
   {
+    id: 'holiday-glow-special',
+    category: 'Specials & Memberships',
+    name: 'Holiday Glow Special (50% Off)',
+    description:
+      '50 units Botox®, 1 Dermal Filler, Fractional RF Microneedling with DNA Serum, 2 cc Sculptra® & 1 Geneo Facial (Regular $1,999 · Buy Now, Use Later).',
+    durationMin: 90,
+    priceLabel: '$999',
+  },
+  {
     id: 'botox-50-special',
     category: 'Specials & Memberships',
     name: 'Botox® 50 Units + Free Lips Offer',

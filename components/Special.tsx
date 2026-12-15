@@ -10,7 +10,7 @@ export function Special() {
 
   return (
     <section
-      id="specials"
+      id="pretty-girl-special"
       className="mx-6 grid items-center gap-10 rounded-3xl bg-blush p-8 md:mx-12 md:grid-cols-2 md:p-14"
     >
       <div>
